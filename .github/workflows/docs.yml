@@ -1,0 +1,18 @@
+name: docs
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate docs presence
+        run: |
+          test -f docs/index.md
+          test -f docs/architecture.md
+          test -f docs/algorithm.md
+          test -f docs/metrics.md
+          test -f docs/experiments.md
