@@ -1,14 +1,21 @@
-"""Iteration bookkeeping for DSGE execution loop.
+"""Iteration bookkeeping for DSGE execution loop."""
 
-Paper mapping: Methods -> End-to-end DSGE loop.
-TODO: track per-iteration diagnostics, budgets, and stopping signals.
-"""
+from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
-@dataclass
+@dataclass(slots=True)
 class IterationRecord:
-    """Placeholder iteration record."""
+    """Per-iteration diagnostics.
 
-    step_index: int = 0
+    TODO(paper-stage): include diffusion convergence traces and ablation flags.
+    """
+
+    step_index: int
+    retrieved: int
+    frontiers: int
+    synthesized: int
+    graph_nodes: int
+    graph_edges: int
+    notes: list[str] = field(default_factory=list)

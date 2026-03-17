@@ -1,17 +1,18 @@
-"""Budget allocation placeholders for controlled expansion.
+"""Expansion budget management."""
 
-Paper/reference mapping: Methods -> Growth control and stopping criteria.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
 
 
 class ExpansionBudgetManager:
-    """Placeholder component for this DSGE stage."""
+    """Track and consume expansion budget per iteration."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
+    def __init__(self, budget: int) -> None:
+        self.remaining = max(0, budget)
 
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def consume(self, amount: int = 1) -> bool:
+        if amount <= 0:
+            return True
+        if self.remaining < amount:
+            return False
+        self.remaining -= amount
+        return True

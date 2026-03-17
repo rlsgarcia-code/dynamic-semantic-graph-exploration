@@ -1,17 +1,18 @@
-"""I/O helper placeholders for run artifacts and structured outputs.
+"""I/O helpers for artifacts."""
 
-Paper/reference mapping: Experiment/report persistence conventions.
-TODO: complete implementation once experimental IO contracts are fixed.
-"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
 
 
 class ArtifactIO:
-    """Placeholder component for research pipeline support."""
+    """Read/write JSON artifacts for prototype runs."""
 
-    def run(self) -> None:
-        """Placeholder execution method.
+    def write_json(self, path: str | Path, payload: dict[str, object]) -> None:
+        target = Path(path)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(payload, indent=2, ensure_ascii=True), encoding="utf-8")
 
-        TODO: implement behavior according to paper-defined methodology.
-        """
-        # TODO: implement using section-specific constraints.
-        return None
+    def read_json(self, path: str | Path) -> dict[str, object]:
+        return json.loads(Path(path).read_text(encoding="utf-8"))

@@ -1,15 +1,17 @@
-"""Edge taxonomy used by DSGE.
+"""Edge taxonomy used by DSGE graph operations.
 
-Paper mapping: Methods -> Edge types.
-TODO: define semantic similarity, hierarchy, temporal, and provenance edges.
+Paper SSOT mapping:
+- Methods: semantic, hierarchical, and provenance connectivity.
+TODO(paper-stage): formalize temporal and diffusion-specific edge variants.
 """
 
 from enum import Enum
 
 
 class EdgeType(str, Enum):
-    """Placeholder edge type enum."""
+    """Supported edge categories for the functional prototype."""
 
     SEMANTIC = "semantic"
     HIERARCHICAL = "hierarchical"
     PROVENANCE = "provenance"
+    DIFFUSION = "diffusion"

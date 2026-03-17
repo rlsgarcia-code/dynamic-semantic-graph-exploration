@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This repository currently contains a research scaffold for DSGE. The implementation is intentionally pending.
+This repository contains the first functional DSGE research prototype with modular stages, configurable providers, and smoke-tested orchestration.
 
 ## Setup
 
@@ -15,5 +15,8 @@ pip install -e .[dev]
 ## First Steps
 
 - Review `docs/algorithm.md` and `docs/paper-alignment.md`.
-- Start implementing modules incrementally, preserving section traceability.
+- Run a smoke experiment with:
+  - `python -m dsge.cli.main run-experiment --query "your question"`
+- Build an initial graph with:
+  - `python -m dsge.cli.main build-graph --query "your question"`
 - Validate changes with tests and reproducibility notes.

@@ -1,17 +1,17 @@
-"""Clustering placeholders to group graph evidence before synthesis.
+"""Evidence clustering before synthesis-node creation."""
 
-Paper/reference mapping: Methods -> Synthesis node generation.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
+
+from dsge.core.graph_state import GraphState
 
 
 class SynthesisClusterer:
-    """Placeholder component for this DSGE stage."""
+    """Create coarse clusters from neighborhoods around frontier nodes."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
-
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def cluster(self, state: GraphState, seed_node_ids: list[str]) -> list[list[str]]:
+        clusters: list[list[str]] = []
+        for seed in seed_node_ids:
+            neighborhood = {seed}
+            neighborhood.update(state.neighbors(seed))
+            clusters.append(sorted(neighborhood))
+        return clusters

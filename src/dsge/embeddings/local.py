@@ -1,17 +1,32 @@
-"""Local embedding backend placeholders.
+"""Local deterministic embedding backend.
 
-Paper/reference mapping: Implementation detail placeholder; align with paper constraints.
-TODO: implement according to paper methods before production hardening.
+Paper SSOT mapping:
+- Methods: fallback support for dense retrieval in offline settings.
+TODO(paper-stage): replace hash embedding with local encoder baseline.
 """
+
+from __future__ import annotations
+
+import hashlib
 
 
 class LocalEmbeddingProvider:
-    """Placeholder component for this DSGE stage."""
+    """Simple, deterministic hash-based embedding provider."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
+    def __init__(self, dimension: int = 64) -> None:
+        self.dimension = max(8, dimension)
 
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def embed_text(self, text: str) -> list[float]:
+        """Embed text into a fixed-size vector without network dependencies."""
+
+        vector = [0.0 for _ in range(self.dimension)]
+        tokens = [token for token in text.lower().split() if token]
+        if not tokens:
+            return vector
+        for token in tokens:
+            digest = hashlib.sha256(token.encode("utf-8")).digest()
+            for idx in range(self.dimension):
+                byte = digest[idx % len(digest)]
+                vector[idx] += (byte / 255.0) - 0.5
+        scale = float(len(tokens))
+        return [value / scale for value in vector]

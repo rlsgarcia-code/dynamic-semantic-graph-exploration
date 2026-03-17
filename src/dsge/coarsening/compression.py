@@ -1,17 +1,26 @@
-"""Compression placeholders for reducing graph redundancy.
+"""Compression stage for growth control."""
 
-Paper/reference mapping: Methods -> Merge and coarsening.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
+
+from dsge.core.graph_state import GraphState
 
 
 class GraphCompressor:
-    """Placeholder component for this DSGE stage."""
+    """Limit total node count by keeping most relevant nodes."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
-
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def compress(self, state: GraphState, max_nodes: int) -> GraphState:
+        if len(state.nodes) <= max_nodes:
+            return state
+        ranked = sorted(state.nodes.values(), key=lambda node: node.relevance, reverse=True)
+        keep_ids = {node.node_id for node in ranked[:max_nodes]}
+        state.nodes = {node_id: node for node_id, node in state.nodes.items() if node_id in keep_ids}
+        state.edges = [
+            edge
+            for edge in state.edges
+            if edge.source_id in keep_ids and edge.target_id in keep_ids
+        ]
+        state.adjacency = {node_id: set() for node_id in keep_ids}
+        for edge in state.edges:
+            state.adjacency[edge.source_id].add(edge.target_id)
+            state.adjacency[edge.target_id].add(edge.source_id)
+        return state

@@ -1,17 +1,13 @@
-"""Research hypothesis registry placeholders.
+"""Research hypothesis registry."""
 
-Paper/reference mapping: Experimental Methodology -> Research hypotheses.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
 
 
 class HypothesisSuite:
-    """Placeholder component for this DSGE stage."""
+    """Store and enumerate experiment hypotheses."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
+    def __init__(self, hypotheses: list[str] | None = None) -> None:
+        self.hypotheses = hypotheses or []
 
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def list_all(self) -> list[str]:
+        return list(self.hypotheses)

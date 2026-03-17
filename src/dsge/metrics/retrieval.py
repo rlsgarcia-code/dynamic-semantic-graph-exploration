@@ -1,17 +1,15 @@
-"""Retrieval quality metric placeholders.
+"""Retrieval metric interfaces for the prototype."""
 
-Paper/reference mapping: Experimental Methodology -> Evaluation metrics.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
+
+from dsge.data.models import RetrievalHit
 
 
 class RetrievalMetrics:
-    """Placeholder component for this DSGE stage."""
+    """Compute simple retrieval diagnostics."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
-
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def summarize(self, hits: list[RetrievalHit]) -> dict[str, float]:
+        if not hits:
+            return {"count": 0.0, "mean_score": 0.0}
+        mean_score = sum(hit.score for hit in hits) / len(hits)
+        return {"count": float(len(hits)), "mean_score": mean_score}

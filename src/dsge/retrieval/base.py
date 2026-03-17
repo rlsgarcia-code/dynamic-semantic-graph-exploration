@@ -1,17 +1,14 @@
-"""Retrieval interfaces and contracts for seed candidate acquisition.
+"""Retrieval interfaces and shared helpers."""
 
-Paper/reference mapping: Methods -> End-to-end loop (retrieval stage).
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
+
+from typing import Protocol
+
+from dsge.data.models import ChunkRecord, RetrievalHit
 
 
-class BaseRetriever:
-    """Placeholder component for this DSGE stage."""
+class BaseRetriever(Protocol):
+    """Contract for retrieval strategies."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
-
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def retrieve(self, query: str, chunks: list[ChunkRecord], top_k: int = 5) -> list[RetrievalHit]:
+        """Return ranked retrieval hits."""

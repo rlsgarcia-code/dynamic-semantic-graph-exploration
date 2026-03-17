@@ -1,8 +1,8 @@
 # Dynamic Semantic Graph Exploration (DSGE)
 
-DSGE is a research-oriented Python package scaffold for implementing the method described in the draft paper **"Dynamic Semantic Graph Exploration: Iterative Context Building via Diffusion, Frontiers, and Hierarchical Synthesis"**.
+DSGE is a research-oriented Python package implementing a first functional prototype of the method described in the draft paper **"Dynamic Semantic Graph Exploration: Iterative Context Building via Diffusion, Frontiers, and Hierarchical Synthesis"**.
 
-The paper draft is treated as the **single source of truth (SSOT)** for algorithm behavior. This repository currently provides architecture, module boundaries, and documentation-ready placeholders so the implementation can proceed with traceability and reproducibility.
+The paper draft is treated as the **single source of truth (SSOT)** for algorithm behavior. This repository provides a modular prototype with end-to-end loop orchestration, while preserving traceability and experimentability.
 
 ## Project Goal
 
@@ -31,7 +31,7 @@ At a high level, each iteration follows:
 
 ## Repository Structure
 
-- `src/dsge/`: package source code (scaffold only; no algorithm logic yet).
+- `src/dsge/`: package source code for the first working prototype.
 - `tests/`: unit, integration, and fixture organization.
 - `experiments/`: run configs, outputs, reports, and notebooks.
 - `docs/`: architecture, algorithm, metrics, experiments, and alignment docs.
@@ -49,11 +49,11 @@ make test
 
 ## Research Scope
 
-This scaffold intentionally excludes production logic, model implementations, and external API integrations. It is designed to support:
+This prototype intentionally avoids production-grade infrastructure and focuses on research iteration. It is designed to support:
 
-- staged algorithm implementation with section-level traceability;
-- experiment-first development;
-- reproducible research workflows.
+- section-level traceability to the paper;
+- experiment-first development and ablations;
+- reproducible research workflows with configurable backends.
 
 ## License
 

@@ -1,13 +1,11 @@
-"""Random seed control placeholders for reproducibility.
+"""Random seed controls for reproducibility."""
 
-Paper/reference mapping: Reproducibility requirements across experiments.
-TODO: finalize utilities once experiment loop is implemented.
-"""
+from __future__ import annotations
 
-def set_global_seed() -> None:
-    """Placeholder utility function.
+import random
 
-    TODO: implement according to reproducibility and instrumentation needs.
-    """
-    # TODO: map implementation details to relevant paper appendix/metrics notes.
-    return None
+
+def set_global_seed(seed: int) -> None:
+    """Set deterministic seed for Python RNG."""
+
+    random.seed(seed)

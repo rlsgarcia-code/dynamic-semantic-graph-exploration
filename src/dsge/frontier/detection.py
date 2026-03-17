@@ -1,17 +1,19 @@
-"""Frontier boundary detection placeholders on relevance landscape.
+"""Frontier node detection from relevance/degree signals."""
 
-Paper/reference mapping: Methods -> Frontier detection.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
+
+from dsge.core.graph_state import GraphState
 
 
 class FrontierDetector:
-    """Placeholder component for this DSGE stage."""
+    """Detect nodes likely to expand novel context."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
+    def detect(self, state: GraphState, min_relevance: float = 0.1) -> list[str]:
+        """Return node ids with high relevance but sparse local degree."""
 
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+        frontier: list[str] = []
+        for node_id, node in state.nodes.items():
+            degree = len(state.neighbors(node_id))
+            if node.relevance >= min_relevance and degree <= 2:
+                frontier.append(node_id)
+        return frontier

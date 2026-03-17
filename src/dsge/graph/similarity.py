@@ -1,17 +1,19 @@
-"""Similarity computation placeholders for node/edge scoring.
+"""Similarity computation for graph construction."""
 
-Paper/reference mapping: Methods -> Edge types and weighted connectivity.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
+
+from dsge.embeddings.base import BaseEmbeddingProvider, cosine_similarity
 
 
 class SimilarityComputer:
-    """Placeholder component for this DSGE stage."""
+    """Compute semantic similarity among texts."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
+    def __init__(self, embeddings: BaseEmbeddingProvider) -> None:
+        self.embeddings = embeddings
 
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def text_similarity(self, left: str, right: str) -> float:
+        """Compute cosine similarity between two texts."""
+
+        left_vec = self.embeddings.embed_text(left)
+        right_vec = self.embeddings.embed_text(right)
+        return cosine_similarity(left_vec, right_vec)

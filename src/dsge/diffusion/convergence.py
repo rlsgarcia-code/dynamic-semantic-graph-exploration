@@ -1,17 +1,20 @@
-"""Convergence checking placeholders for diffusion stability.
+"""Convergence checks for diffusion iterations."""
 
-Paper/reference mapping: Appendix -> Diffusion details and convergence notes.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
 
 
 class ConvergenceChecker:
-    """Placeholder component for this DSGE stage."""
+    """Compare relevance vectors across iterations."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
+    def __init__(self, tolerance: float = 1e-4) -> None:
+        self.tolerance = tolerance
 
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def has_converged(self, previous: dict[str, float], current: dict[str, float]) -> bool:
+        """Return True when max absolute delta is below tolerance."""
+
+        node_ids = set(previous).union(current)
+        max_delta = 0.0
+        for node_id in node_ids:
+            delta = abs(previous.get(node_id, 0.0) - current.get(node_id, 0.0))
+            max_delta = max(max_delta, delta)
+        return max_delta <= self.tolerance

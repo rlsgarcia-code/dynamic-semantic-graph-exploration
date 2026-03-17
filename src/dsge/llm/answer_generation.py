@@ -1,17 +1,28 @@
-"""Answer generation placeholders using graph-conditioned context.
+"""Graph-conditioned answer generation."""
 
-Paper/reference mapping: Results/Discussion alignment for downstream answers.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
+
+from dsge.core.graph_state import GraphState
+from dsge.llm.base import BaseLLMClient
+from dsge.llm.prompts import PromptTemplateRegistry
 
 
 class AnswerGenerator:
-    """Placeholder component for this DSGE stage."""
+    """Generate answers using highest-relevance graph context."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
+    def __init__(self, llm: BaseLLMClient, prompts: PromptTemplateRegistry | None = None) -> None:
+        self.llm = llm
+        self.prompts = prompts or PromptTemplateRegistry()
 
-        TODO: add algorithm logic following paper sections.
+    def generate(self, query: str, state: GraphState, top_k: int = 5) -> str:
+        """Generate a minimal answer from graph state.
+
+        TODO(paper-stage): integrate richer citation/provenance references.
         """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+
+        ranked = sorted(state.nodes.values(), key=lambda node: node.relevance, reverse=True)
+        context = [node.text for node in ranked[:top_k] if node.text.strip()]
+        if not context:
+            return "Sem contexto suficiente no grafo para responder."
+        prompt = self.prompts.answer_prompt(query=query, context=context)
+        return self.llm.complete(prompt, system_prompt="Use apenas o contexto fornecido.")

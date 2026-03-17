@@ -1,17 +1,17 @@
-"""Merge operation placeholders for graph coarsening passes.
+"""Merge helpers for coarsening."""
 
-Paper/reference mapping: Methods -> Merge and coarsening.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
+
+from dsge.core.graph_state import GraphState
 
 
 class GraphMerger:
-    """Placeholder component for this DSGE stage."""
+    """Remove low-value isolated nodes."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
-
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def merge_isolated(self, state: GraphState, removable_ids: set[str]) -> GraphState:
+        for node_id in list(removable_ids):
+            if state.neighbors(node_id):
+                continue
+            state.nodes.pop(node_id, None)
+            state.adjacency.pop(node_id, None)
+        return state

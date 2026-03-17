@@ -1,13 +1,17 @@
-"""Logging utilities placeholders for experiment traceability.
+"""Logging utilities for reproducible experiment traces."""
 
-Paper/reference mapping: Recommended architecture -> experimental logging.
-TODO: finalize utilities once experiment loop is implemented.
-"""
+from __future__ import annotations
 
-def configure_logging() -> None:
-    """Placeholder utility function.
+import logging
 
-    TODO: implement according to reproducibility and instrumentation needs.
-    """
-    # TODO: map implementation details to relevant paper appendix/metrics notes.
-    return None
+
+def configure_logging(level: int = logging.INFO) -> logging.Logger:
+    """Configure package logger and return it."""
+
+    logger = logging.getLogger("dsge")
+    if not logger.handlers:
+        handler = logging.StreamHandler()
+        handler.setFormatter(logging.Formatter("%(asctime)s | %(levelname)s | %(message)s"))
+        logger.addHandler(handler)
+    logger.setLevel(level)
+    return logger

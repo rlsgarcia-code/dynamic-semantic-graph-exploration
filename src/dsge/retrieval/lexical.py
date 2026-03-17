@@ -1,17 +1,25 @@
-"""Lexical retrieval placeholder for sparse term-based lookup.
+"""Lexical retrieval using token overlap."""
 
-Paper/reference mapping: Methods -> retrieval stage configuration.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
+
+from dsge.data.models import ChunkRecord, RetrievalHit
+
+
+def _tokenize(text: str) -> set[str]:
+    return {token for token in text.lower().split() if token}
 
 
 class LexicalRetriever:
-    """Placeholder component for this DSGE stage."""
+    """Sparse overlap-based retriever."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
-
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def retrieve(self, query: str, chunks: list[ChunkRecord], top_k: int = 5) -> list[RetrievalHit]:
+        query_tokens = _tokenize(query)
+        scored: list[RetrievalHit] = []
+        for chunk in chunks:
+            chunk_tokens = _tokenize(chunk.text)
+            overlap = len(query_tokens.intersection(chunk_tokens))
+            denom = max(1, len(query_tokens))
+            score = overlap / denom
+            scored.append(RetrievalHit(chunk=chunk, score=score, source="lexical"))
+        scored.sort(key=lambda hit: hit.score, reverse=True)
+        return scored[:top_k]

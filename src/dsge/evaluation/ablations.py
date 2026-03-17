@@ -1,17 +1,13 @@
-"""Ablation plan placeholders for controlled component analysis.
+"""Ablation suite interfaces."""
 
-Paper/reference mapping: Experimental Methodology -> Ablation plan and datasets.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
 
 
 class AblationSuite:
-    """Placeholder component for this DSGE stage."""
+    """Track enabled/disabled components for an experiment."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
+    def __init__(self, disabled_components: list[str] | None = None) -> None:
+        self.disabled_components = set(disabled_components or [])
 
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def is_enabled(self, component_name: str) -> bool:
+        return component_name not in self.disabled_components

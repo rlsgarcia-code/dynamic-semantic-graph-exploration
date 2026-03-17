@@ -1,17 +1,12 @@
-"""Merge quality metric placeholders.
+"""Merge/coarsening metrics."""
 
-Paper/reference mapping: Experimental Methodology -> Evaluation metrics.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
 
 
 class MergeMetrics:
-    """Placeholder component for this DSGE stage."""
+    """Simple merge effectiveness interface."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
-
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def summarize(self, before_nodes: int, after_nodes: int) -> dict[str, float]:
+        reduced = max(0, before_nodes - after_nodes)
+        ratio = (reduced / before_nodes) if before_nodes else 0.0
+        return {"nodes_reduced": float(reduced), "reduction_ratio": ratio}

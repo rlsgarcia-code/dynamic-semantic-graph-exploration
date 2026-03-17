@@ -1,17 +1,15 @@
-"""Coarsening policy placeholders controlling merge decisions.
+"""Coarsening policies for merge/compression decisions."""
 
-Paper/reference mapping: Appendix -> Merge/coarsening justification and design notes.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
+
+from dsge.core.graph_state import GraphNode
 
 
 class CoarseningPolicy:
-    """Placeholder component for this DSGE stage."""
+    """Minimal policy driven by relevance threshold."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
+    def __init__(self, min_relevance: float = 0.02) -> None:
+        self.min_relevance = min_relevance
 
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def should_remove(self, node: GraphNode) -> bool:
+        return node.relevance < self.min_relevance

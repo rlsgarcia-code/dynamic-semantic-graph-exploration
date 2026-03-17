@@ -1,17 +1,23 @@
-"""Neighborhood growth placeholders for local exploration.
+"""Neighborhood expansion helpers."""
 
-Paper/reference mapping: Methods -> Graph expansion.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
+
+from dsge.core.graph_state import GraphState
 
 
 class NeighborhoodExpander:
-    """Placeholder component for this DSGE stage."""
+    """Collect local neighborhoods around selected frontier nodes."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
-
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def expand(self, state: GraphState, seeds: list[str], hop_limit: int = 1) -> set[str]:
+        visited: set[str] = set(seeds)
+        frontier: set[str] = set(seeds)
+        for _ in range(max(0, hop_limit)):
+            next_frontier: set[str] = set()
+            for node_id in frontier:
+                next_frontier.update(state.neighbors(node_id))
+            next_frontier -= visited
+            visited.update(next_frontier)
+            frontier = next_frontier
+            if not frontier:
+                break
+        return visited

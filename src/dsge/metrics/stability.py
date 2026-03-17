@@ -1,17 +1,14 @@
-"""Stability metric placeholders for diffusion/graph behavior.
+"""Stability metrics for diffusion outputs."""
 
-Paper/reference mapping: Experimental Methodology -> Evaluation metrics.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
 
 
 class StabilityMetrics:
-    """Placeholder component for this DSGE stage."""
+    """Track changes between two relevance vectors."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
-
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def summarize(self, previous: dict[str, float], current: dict[str, float]) -> dict[str, float]:
+        ids = set(previous).union(current)
+        deltas = [abs(previous.get(node_id, 0.0) - current.get(node_id, 0.0)) for node_id in ids]
+        max_delta = max(deltas) if deltas else 0.0
+        mean_delta = (sum(deltas) / len(deltas)) if deltas else 0.0
+        return {"max_delta": max_delta, "mean_delta": mean_delta}

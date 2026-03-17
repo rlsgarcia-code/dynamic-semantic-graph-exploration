@@ -1,17 +1,18 @@
-"""Exploration process metric placeholders.
+"""Exploration process metrics."""
 
-Paper/reference mapping: Experimental Methodology -> Evaluation metrics.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
+
+from dsge.core.iteration import IterationRecord
 
 
 class ExplorationMetrics:
-    """Placeholder component for this DSGE stage."""
+    """Summarize frontier/synthesis behavior across iterations."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
-
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def summarize(self, records: list[IterationRecord]) -> dict[str, float]:
+        if not records:
+            return {"iterations": 0.0, "frontiers": 0.0, "synthesized": 0.0}
+        return {
+            "iterations": float(len(records)),
+            "frontiers": float(sum(record.frontiers for record in records)),
+            "synthesized": float(sum(record.synthesized for record in records)),
+        }

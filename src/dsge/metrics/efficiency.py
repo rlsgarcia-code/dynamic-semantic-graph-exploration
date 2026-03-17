@@ -1,17 +1,11 @@
-"""Efficiency metric placeholders for runtime/token usage.
+"""Efficiency metric interfaces."""
 
-Paper/reference mapping: Experimental Methodology -> Evaluation metrics.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
 
 
 class EfficiencyMetrics:
-    """Placeholder component for this DSGE stage."""
+    """Report runtime-oriented metrics."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
-
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def summarize(self, elapsed_seconds: float, iterations: int) -> dict[str, float]:
+        per_iteration = elapsed_seconds / max(1, iterations)
+        return {"elapsed_seconds": elapsed_seconds, "seconds_per_iteration": per_iteration}

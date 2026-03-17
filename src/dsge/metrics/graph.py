@@ -1,17 +1,17 @@
-"""Graph structure metric placeholders.
+"""Graph structure metrics."""
 
-Paper/reference mapping: Experimental Methodology -> Evaluation metrics.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
+
+from dsge.core.graph_state import GraphState
 
 
 class GraphStructureMetrics:
-    """Placeholder component for this DSGE stage."""
+    """Compute basic graph-level diagnostics."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
-
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def summarize(self, state: GraphState) -> dict[str, float]:
+        node_count = len(state.nodes)
+        edge_count = len(state.edges)
+        density = 0.0
+        if node_count > 1:
+            density = (2 * edge_count) / (node_count * (node_count - 1))
+        return {"nodes": float(node_count), "edges": float(edge_count), "density": density}

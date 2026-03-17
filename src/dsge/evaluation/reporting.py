@@ -1,17 +1,16 @@
-"""Reporting placeholders for result aggregation and exports.
+"""Result reporting helpers."""
 
-Paper/reference mapping: Results structure and reporting requirements.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
+
+from dataclasses import asdict, is_dataclass
 
 
 class ResultReporter:
-    """Placeholder component for this DSGE stage."""
+    """Produce serializable experiment summaries."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
-
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def to_dict(self, payload: object) -> dict[str, object]:
+        if is_dataclass(payload):
+            return asdict(payload)
+        if isinstance(payload, dict):
+            return dict(payload)
+        return {"value": str(payload)}

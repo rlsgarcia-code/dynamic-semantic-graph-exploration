@@ -1,17 +1,21 @@
-"""Frontier utility scoring placeholders for candidate expansion.
+"""Frontier scoring utilities."""
 
-Paper/reference mapping: Appendix -> Frontier utility function templates.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
+
+from dsge.core.graph_state import GraphState
 
 
 class FrontierScorer:
-    """Placeholder component for this DSGE stage."""
+    """Compute utility scores for frontier candidates."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
+    def score(self, state: GraphState, frontier_node_ids: list[str]) -> dict[str, float]:
+        """Score by relevance regularized by degree."""
 
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+        scores: dict[str, float] = {}
+        for node_id in frontier_node_ids:
+            node = state.nodes.get(node_id)
+            if node is None:
+                continue
+            degree = len(state.neighbors(node_id))
+            scores[node_id] = node.relevance / (1.0 + degree)
+        return scores

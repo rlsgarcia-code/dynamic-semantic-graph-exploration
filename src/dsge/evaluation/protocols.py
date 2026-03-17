@@ -1,17 +1,14 @@
-"""Experiment protocol placeholders for reproducible runs.
+"""Experiment protocol container."""
 
-Paper/reference mapping: Experimental Methodology -> methodology and reporting setup.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
+
+from dataclasses import dataclass
 
 
+@dataclass(slots=True)
 class EvaluationProtocol:
-    """Placeholder component for this DSGE stage."""
+    """Minimal protocol metadata for reproducible runs."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
-
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    name: str
+    dataset: str
+    seed: int

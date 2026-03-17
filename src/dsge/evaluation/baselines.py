@@ -1,17 +1,16 @@
-"""Baseline definitions placeholders for comparative evaluation.
+"""Baseline registry for comparative evaluation."""
 
-Paper/reference mapping: Experimental Methodology -> Baselines.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
 
 
 class BaselineRegistry:
-    """Placeholder component for this DSGE stage."""
+    """Register named baseline callables."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
+    def __init__(self) -> None:
+        self._items: dict[str, str] = {}
 
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def register(self, name: str, description: str) -> None:
+        self._items[name] = description
+
+    def list_all(self) -> dict[str, str]:
+        return dict(self._items)

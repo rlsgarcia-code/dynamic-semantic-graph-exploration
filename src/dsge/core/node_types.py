@@ -1,15 +1,17 @@
-"""Node taxonomy used by DSGE.
+"""Node taxonomy for DSGE graph representation.
 
-Paper mapping: Methods -> Node types.
-TODO: encode chunk, synthesis, and auxiliary node categories.
+Paper SSOT mapping:
+- Methods: chunk nodes, synthesis nodes, optional control/query anchors.
+TODO(paper-stage): include task-specific auxiliary node categories.
 """
 
 from enum import Enum
 
 
 class NodeType(str, Enum):
-    """Placeholder node type enum."""
+    """Supported node categories for prototype execution."""
 
     CHUNK = "chunk"
     SYNTHESIS = "synthesis"
     QUERY = "query"
+    CONTROL = "control"

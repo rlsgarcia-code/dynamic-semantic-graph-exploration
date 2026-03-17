@@ -1,17 +1,11 @@
-"""Frontier selection placeholders under exploration budget.
+"""Frontier selection under budget."""
 
-Paper/reference mapping: Methods -> Frontier detection and expansion.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
 
 
 class FrontierSelector:
-    """Placeholder component for this DSGE stage."""
+    """Select top-scoring frontier candidates."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
-
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def select(self, scores: dict[str, float], top_k: int) -> list[str]:
+        ranked = sorted(scores.items(), key=lambda item: item[1], reverse=True)
+        return [node_id for node_id, _ in ranked[:top_k]]

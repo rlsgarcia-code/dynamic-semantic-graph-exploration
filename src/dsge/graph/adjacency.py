@@ -1,17 +1,15 @@
-"""Adjacency management placeholders for dynamic graph updates.
+"""Adjacency helpers for graph updates."""
 
-Paper/reference mapping: Methods -> Dynamic graph representation.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
+
+from dsge.core.graph_state import GraphState
 
 
 class AdjacencyManager:
-    """Placeholder component for this DSGE stage."""
+    """Provide adjacency-derived utilities."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
+    def degree(self, state: GraphState, node_id: str) -> int:
+        return len(state.neighbors(node_id))
 
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def has_edge(self, state: GraphState, source_id: str, target_id: str) -> bool:
+        return target_id in state.neighbors(source_id)
