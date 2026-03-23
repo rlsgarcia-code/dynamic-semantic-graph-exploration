@@ -23,10 +23,29 @@ class HybridRetriever:
         ids = set(dense_hits).union(lexical_hits)
         merged: list[RetrievalHit] = []
         for chunk_id in ids:
-            dense_score = dense_hits.get(chunk_id, RetrievalHit(chunk=lexical_hits[chunk_id].chunk, score=0.0, source="dense")).score if chunk_id in lexical_hits else dense_hits[chunk_id].score
-            lexical_score = lexical_hits.get(chunk_id, RetrievalHit(chunk=dense_hits[chunk_id].chunk, score=0.0, source="lexical")).score if chunk_id in dense_hits else lexical_hits[chunk_id].score
+            dense_score = dense_hits.get(
+                chunk_id,
+                RetrievalHit(chunk=lexical_hits[chunk_id].chunk, score=0.0, source="dense"),
+            ).score if chunk_id in lexical_hits else dense_hits[chunk_id].score
+            lexical_score = lexical_hits.get(
+                chunk_id,
+                RetrievalHit(chunk=dense_hits[chunk_id].chunk, score=0.0, source="lexical"),
+            ).score if chunk_id in dense_hits else lexical_hits[chunk_id].score
             chunk = dense_hits.get(chunk_id, lexical_hits[chunk_id]).chunk
             score = (self.config.dense_weight * dense_score) + (self.config.lexical_weight * lexical_score)
-            merged.append(RetrievalHit(chunk=chunk, score=score, source="hybrid"))
+            merged.append(
+                RetrievalHit(
+                    chunk=chunk,
+                    score=score,
+                    source="hybrid",
+                    dense_score=dense_score,
+                    lexical_score=lexical_score,
+                    metadata={"query": query},
+                )
+            )
         merged.sort(key=lambda hit: hit.score, reverse=True)
-        return merged[:k]
+        floor = self.config.min_score
+        filtered = [hit for hit in merged if hit.score >= floor]
+        if filtered:
+            return filtered[:k]
+        return merged[: min(k, len(merged))]

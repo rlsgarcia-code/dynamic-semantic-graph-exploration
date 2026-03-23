@@ -1,17 +1,13 @@
-"""Frontier analysis plot placeholders.
+"""Compatibility wrapper for semantic-space frontier views."""
 
-Paper/reference mapping: Methods -> Frontier detection diagnostics.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
+
+from dsge.viz.replay import ReplaySnapshot
+from dsge.viz.semantic_space import render_semantic_space_svg
 
 
 class FrontierPlotter:
-    """Placeholder component for this DSGE stage."""
+    """Render the semantic-space view with frontier emphasis."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
-
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def render(self, snapshot: ReplaySnapshot) -> str:
+        return render_semantic_space_svg(snapshot)

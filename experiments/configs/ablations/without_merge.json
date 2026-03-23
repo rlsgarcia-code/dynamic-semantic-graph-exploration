@@ -1,0 +1,6 @@
+{
+  "variant": {
+    "name": "ablation_without_merge",
+    "enable_coarsening": false
+  }
+}

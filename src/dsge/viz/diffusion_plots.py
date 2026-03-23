@@ -1,17 +1,13 @@
-"""Diffusion diagnostic plot placeholders.
+"""Compatibility wrapper for iteration timeline views."""
 
-Paper/reference mapping: Appendix -> Diffusion details and convergence notes.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
+
+from dsge.viz.replay import ReplayRun
+from dsge.viz.timeline import render_timeline_svg
 
 
 class DiffusionPlotter:
-    """Placeholder component for this DSGE stage."""
+    """Render a timeline-oriented diffusion/convergence view."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
-
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def render(self, run: ReplayRun) -> str:
+        return render_timeline_svg(run.snapshots)

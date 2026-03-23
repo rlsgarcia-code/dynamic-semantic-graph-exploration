@@ -1,0 +1,61 @@
+{
+  "name": "mini_semantic_map_benchmark",
+  "dataset": "mini_local_docs_v1",
+  "seed": 7,
+  "documents": [
+    {
+      "document_id": "doc-map",
+      "title": "Semantic Map Overview",
+      "text": "DSGE builds a semantic map by starting with retrieval, constructing a graph, propagating relevance, and expanding along frontier nodes."
+    },
+    {
+      "document_id": "doc-frontier",
+      "title": "Frontier Expansion",
+      "text": "Frontier detection prioritizes undersaturated but relevant regions, allowing the graph to explore new semantic neighborhoods."
+    },
+    {
+      "document_id": "doc-synthesis",
+      "title": "Synthesis and Merge",
+      "text": "Synthesis nodes summarize related evidence and merge or coarsening policies reduce redundancy while preserving provenance."
+    }
+  ],
+  "cases": [
+    {
+      "query_id": "q-semantic-map",
+      "query": "How does DSGE build a semantic map?",
+      "relevant_document_ids": [
+        "doc-map",
+        "doc-frontier",
+        "doc-synthesis"
+      ],
+      "keywords": [
+        "semantic map",
+        "frontier",
+        "synthesis"
+      ],
+      "metadata": {
+        "notes": "Toy benchmark for baseline and ablation comparisons."
+      }
+    },
+    {
+      "query_id": "q-frontier",
+      "query": "What is the role of frontier detection?",
+      "relevant_document_ids": [
+        "doc-frontier",
+        "doc-map"
+      ],
+      "keywords": [
+        "frontier",
+        "expansion",
+        "relevance"
+      ],
+      "metadata": {
+        "notes": "Focused case for exploration metrics."
+      }
+    }
+  ],
+  "metadata": {
+    "purpose": "Phase 3 evaluation fixture",
+    "scope": "small local benchmark"
+  }
+}

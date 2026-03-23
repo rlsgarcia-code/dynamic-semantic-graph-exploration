@@ -1,42 +1,38 @@
 # Dynamic Semantic Graph Exploration (DSGE)
 
-DSGE is a research-oriented Python package implementing a first functional prototype of the method described in the draft paper **"Dynamic Semantic Graph Exploration: Iterative Context Building via Diffusion, Frontiers, and Hierarchical Synthesis"**.
+DSGE is a research-oriented Python package implementing a modular prototype of **Dynamic Semantic Graph Exploration: Iterative Context Building via Diffusion, Frontiers, and Hierarchical Synthesis**.
 
-The paper draft is treated as the **single source of truth (SSOT)** for algorithm behavior. This repository provides a modular prototype with end-to-end loop orchestration, while preserving traceability and experimentability.
+The conceptual SSOT is the draft PDF in `docs/`. The operational SSOT is `docs/guardrails.md`.
 
-## Project Goal
+## Current Phase
 
-- Build an iterative semantic exploration system over a dynamic graph.
-- Organize retrieval, diffusion, frontier expansion, synthesis, and coarsening into clear modules.
-- Enable rigorous experimentation with hypotheses, baselines, ablations, and metrics.
+The repository is now a **Phase 3 experimental evaluation prototype**:
 
-## Relation to the Paper
+- Phase 1: end-to-end core algorithm over local document collections
+- Phase 2: replay/export visualization and semantic cartography
+- Phase 3: baseline ladder, ablation toggles, metric summaries, and artifact-driven experiment reporting
 
-- Method definitions come from `docs/deep-research-report.md`.
-- Repository architecture is guided by `docs/recommended_repo_structure.md`.
-- When there is ambiguity, **paper definitions take precedence**.
+## Invariant Pipeline
 
-## Algorithm Overview
+1. retrieval
+2. graph construction
+3. relevance diffusion
+4. frontier detection
+5. graph expansion
+6. synthesis node generation
+7. merge/coarsening
+8. iterative repetition
 
-At a high level, each iteration follows:
+## What Works Today
 
-1. Retrieve seed chunks from the corpus.
-2. Build/update the semantic graph.
-3. Diffuse relevance over nodes/edges.
-4. Detect exploration frontiers.
-5. Expand promising neighborhoods under budget.
-6. Create synthesis nodes from local evidence.
-7. Merge/coarsen graph regions to control growth.
-8. Check stopping criteria and continue if needed.
-
-## Repository Structure
-
-- `src/dsge/`: package source code for the first working prototype.
-- `tests/`: unit, integration, and fixture organization.
-- `experiments/`: run configs, outputs, reports, and notebooks.
-- `docs/`: architecture, algorithm, metrics, experiments, and alignment docs.
-- `paper/`: manuscript support files, notes, and assets.
-- `scripts/`: helper scripts for setup and experiment routines.
+- local ingestion from `.txt`, `.md`, `.json`, `.jsonl`, or directories
+- typed config surface and OpenAI/Ollama backend resolution for LLMs and embeddings
+- degraded mode when LLM is unavailable
+- persisted run artifacts and replayable snapshots
+- replay/export views under `viz/`
+- hypothesis-aligned metrics under `src/dsge/metrics/`
+- runnable baseline ladder and ablations under `src/dsge/evaluation/`
+- JSON/CSV reporting over saved runs
 
 ## Quick Start
 
@@ -44,17 +40,61 @@ At a high level, each iteration follows:
 python -m venv .venv
 source .venv/bin/activate
 pip install -e .[dev]
-make test
+pytest
 ```
 
-## Research Scope
+Run the full pipeline on inline text:
 
-This prototype intentionally avoids production-grade infrastructure and focuses on research iteration. It is designed to support:
+```bash
+python -m dsge.cli.main run-experiment "How does DSGE work?" \
+  --text "DSGE begins with retrieval over chunked evidence." \
+  --text "Diffusion and frontier detection guide graph expansion." \
+  --text "Synthesis and coarsening stabilize the semantic map."
+```
 
-- section-level traceability to the paper;
-- experiment-first development and ablations;
-- reproducible research workflows with configurable backends.
+Run a named baseline:
 
-## License
+```bash
+python -m dsge.cli.main run-baseline baseline_5_full_dsge \
+  "How does DSGE build a semantic map?" \
+  --input-path experiments/fixtures/mini-benchmark.json
+```
 
-See `LICENSE`.
+Evaluate a saved run:
+
+```bash
+python -m dsge.cli.main report-run experiments/runs/<run_id> \
+  --protocol experiments/fixtures/mini-benchmark.json \
+  --query-id q-semantic-map
+```
+
+Compare multiple runs:
+
+```bash
+python -m dsge.cli.main compare-runs experiments/runs/<run_a> experiments/runs/<run_b> \
+  --protocol experiments/fixtures/mini-benchmark.json \
+  --query-id q-semantic-map \
+  --output experiments/reports/comparison.json \
+  --csv experiments/reports/comparison.csv
+```
+
+Export replay artifacts:
+
+```bash
+python -m dsge.cli.main replay-run experiments/runs/<run_id>
+```
+
+## Repository Structure
+
+- `src/dsge/`: core package
+- `tests/`: unit and integration tests
+- `experiments/`: configs, fixtures, reports, and persisted runs
+- `docs/`: architecture, algorithm, metrics, experiments, reproducibility, and status audit
+
+## Current Limits
+
+- metrics are still a mix of exact measures and paper-aligned proxies
+- the bundled benchmark assets are intentionally small
+- synthesis/merge quality remains heuristic relative to the paper’s long-term ambition
+
+See `docs/experiments.md`, `docs/metrics.md`, `docs/reproducibility.md`, and `docs/status-audit.md` for details.

@@ -16,3 +16,6 @@ class ExpansionBudgetManager:
             return False
         self.remaining -= amount
         return True
+
+    def remaining_budget(self) -> int:
+        return self.remaining

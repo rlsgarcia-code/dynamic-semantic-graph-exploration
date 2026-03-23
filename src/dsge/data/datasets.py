@@ -1,17 +1,32 @@
-"""Dataset registry placeholders for experiment splits.
+"""Dataset registry helpers for local experiments."""
 
-Paper/reference mapping: Experimental Methodology -> Ablation plan and datasets.
-TODO: complete implementation once experimental IO contracts are fixed.
-"""
+from __future__ import annotations
+
+from pathlib import Path
+
+from dsge.data.loaders import DatasetLoader
+from dsge.data.models import DatasetRecord
 
 
 class DatasetRegistry:
-    """Placeholder component for research pipeline support."""
+    """Register and load named local datasets."""
 
-    def run(self) -> None:
-        """Placeholder execution method.
+    def __init__(self, loader: DatasetLoader | None = None) -> None:
+        self.loader = loader or DatasetLoader()
+        self._paths: dict[str, Path] = {}
 
-        TODO: implement behavior according to paper-defined methodology.
-        """
-        # TODO: implement using section-specific constraints.
-        return None
+    def register_path(self, name: str, path: str | Path) -> None:
+        self._paths[name] = Path(path)
+
+    def list_all(self) -> dict[str, str]:
+        return {name: str(path) for name, path in self._paths.items()}
+
+    def load(self, name: str) -> DatasetRecord:
+        if name not in self._paths:
+            raise KeyError(f"Unknown dataset '{name}'.")
+        path = self._paths[name]
+        return DatasetRecord(
+            name=name,
+            documents=self.loader.load_documents(path),
+            metadata={"source_path": str(path)},
+        )

@@ -19,10 +19,13 @@ class GraphPruner:
             ranked = sorted(edges, key=lambda edge: edge.weight, reverse=True)[:max_edges_per_node]
             kept.extend(ranked)
         state.edges = kept
+        state.edge_index = set()
         state.adjacency = {}
         for node_id in state.nodes:
             state.adjacency[node_id] = set()
         for edge in kept:
+            left, right = sorted([edge.source_id, edge.target_id])
+            state.edge_index.add((left, right, edge.edge_type.value))
             state.adjacency[edge.source_id].add(edge.target_id)
             state.adjacency[edge.target_id].add(edge.source_id)
         return state

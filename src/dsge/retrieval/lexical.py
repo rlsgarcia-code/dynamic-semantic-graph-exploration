@@ -18,8 +18,16 @@ class LexicalRetriever:
         for chunk in chunks:
             chunk_tokens = _tokenize(chunk.text)
             overlap = len(query_tokens.intersection(chunk_tokens))
-            denom = max(1, len(query_tokens))
+            denom = max(1, len(query_tokens.union(chunk_tokens)))
             score = overlap / denom
-            scored.append(RetrievalHit(chunk=chunk, score=score, source="lexical"))
+            scored.append(
+                RetrievalHit(
+                    chunk=chunk,
+                    score=score,
+                    source="lexical",
+                    lexical_score=score,
+                    metadata={"overlap": overlap},
+                )
+            )
         scored.sort(key=lambda hit: hit.score, reverse=True)
         return scored[:top_k]

@@ -1,0 +1,6 @@
+{
+  "variant": {
+    "name": "ablation_without_frontier_prioritization",
+    "enable_frontier_prioritization": false
+  }
+}

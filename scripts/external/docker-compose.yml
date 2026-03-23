@@ -1,0 +1,18 @@
+services:
+  normalizer:
+    build:
+      context: ../..
+      dockerfile: scripts/external/Dockerfile
+    image: ir-normalizer:latest
+    working_dir: /app
+    volumes:
+      - ../../data:/app/data
+      - ./:/app/scripts/external
+    entrypoint:
+      - /bin/sh
+      - /app/scripts/external/entrypoint_normalize.sh
+    command:
+      - --input-root
+      - data/ir_corpora/oil_majors_ir_validation
+      - --output-root
+      - data/normalized_corpora/oil_majors_ir_validation

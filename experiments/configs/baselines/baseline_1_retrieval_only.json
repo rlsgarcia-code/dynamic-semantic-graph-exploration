@@ -1,0 +1,13 @@
+{
+  "variant": {
+    "name": "baseline_1_retrieval_only",
+    "enable_diffusion": false,
+    "enable_frontier_prioritization": false,
+    "enable_synthesis": false,
+    "enable_coarsening": false
+  },
+  "controller": {
+    "max_iterations": 1,
+    "min_meaningful_iterations": 1
+  }
+}

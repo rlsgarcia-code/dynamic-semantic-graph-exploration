@@ -14,5 +14,8 @@ def test_diffusion_converges_on_small_graph() -> None:
     state.add_edge(GraphEdge(source_id="a", target_id="b", edge_type=EdgeType.SEMANTIC, weight=1.0))
 
     diffuser = RelevanceDiffuser(DiffusionConfig(alpha=0.5, max_steps=30, tolerance=1e-5))
-    diffuser.diffuse(state)
-    assert abs(state.nodes["a"].relevance - state.nodes["b"].relevance) < 1e-2
+    state.nodes["a"].seed_relevance = 1.0
+    _, max_delta = diffuser.diffuse(state)
+    assert max_delta <= 1e-5
+    assert state.nodes["a"].relevance > state.nodes["b"].relevance
+    assert state.nodes["b"].relevance > 0.0

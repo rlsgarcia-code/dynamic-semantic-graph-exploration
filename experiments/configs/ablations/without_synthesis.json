@@ -1,0 +1,6 @@
+{
+  "variant": {
+    "name": "ablation_without_synthesis",
+    "enable_synthesis": false
+  }
+}

@@ -1,0 +1,76 @@
+dataset_name: oil_majors_ir_historical_ultrafast
+output_root: data/ir_corpora
+
+defaults:
+  max_depth: 4
+  max_pages: 350
+  max_docs: 1800
+  request_delay_seconds: 0.0
+  timeout_seconds: 15
+  use_llm: false
+  llm_provider: auto
+  llm_model: auto
+  use_selenium_fallback: false
+  selenium_timeout_seconds: 12
+  download_workers: 24
+  max_company_retries: 1
+  resume_enabled: true
+  target_years:
+    start: 2020
+    end: 2025
+  allowed_file_types:
+    - pdf
+    - xls
+    - xlsx
+    - zip
+    - doc
+    - docx
+    - ppt
+    - pptx
+
+companies:
+  - company_id: petrobras
+    display_name: Petrobras
+    allowed_domains:
+      - investidorpetrobras.com.br
+      - www.investidorpetrobras.com.br
+    entry_site: https://www.investidorpetrobras.com.br/en/
+    priority_sections:
+      - central_resultados
+      - informacoes_mercado
+    keywords:
+      - results center
+      - notice to the market
+      - financial statements
+      - earnings
+      - production and sales report
+
+  - company_id: totalenergies
+    display_name: TotalEnergies
+    allowed_domains:
+      - totalenergies.com
+      - www.totalenergies.com
+    entry_site: https://totalenergies.com/en/investors
+    priority_sections:
+      - results
+      - market_communications
+    keywords:
+      - results
+      - reports
+      - press releases
+      - investor
+
+  - company_id: bp
+    display_name: BP
+    allowed_domains:
+      - bp.com
+      - www.bp.com
+    entry_site: https://www.bp.com/en/global/corporate/investors.html
+    priority_sections:
+      - results
+      - regulatory_news
+    keywords:
+      - earnings
+      - regulatory news
+      - filings
+      - results

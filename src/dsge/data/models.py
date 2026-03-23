@@ -1,13 +1,9 @@
-"""Typed data contracts for corpus ingestion and retrieval.
-
-Paper SSOT mapping:
-- Methods: chunk evidence nodes and provenance-ready metadata.
-TODO(paper-stage): enrich with dataset/source-specific metadata schema.
-"""
+"""Typed data contracts for corpus ingestion, retrieval, and runs."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Any
 
 
 @dataclass(slots=True)
@@ -16,7 +12,17 @@ class DocumentRecord:
 
     document_id: str
     text: str
-    metadata: dict[str, str] = field(default_factory=dict)
+    title: str = ""
+    metadata: dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass(slots=True)
+class QueryRecord:
+    """Query used to drive a DSGE run."""
+
+    text: str
+    query_id: str = "query"
+    metadata: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass(slots=True)
@@ -26,8 +32,11 @@ class ChunkRecord:
     chunk_id: str
     document_id: str
     text: str
+    title: str = ""
     position: int = 0
-    metadata: dict[str, str] = field(default_factory=dict)
+    start_word: int = 0
+    end_word: int = 0
+    metadata: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass(slots=True)
@@ -37,3 +46,15 @@ class RetrievalHit:
     chunk: ChunkRecord
     score: float
     source: str
+    dense_score: float = 0.0
+    lexical_score: float = 0.0
+    metadata: dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass(slots=True)
+class DatasetRecord:
+    """Minimal dataset metadata used by local runs."""
+
+    name: str
+    documents: list[DocumentRecord]
+    metadata: dict[str, Any] = field(default_factory=dict)

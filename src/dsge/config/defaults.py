@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import replace
+from dataclasses import asdict, fields, is_dataclass, replace
+from typing import Any
 
 from dsge.config.schema import Backend, DSGEConfig
 
@@ -22,6 +23,33 @@ def with_overrides(config: DSGEConfig, **kwargs: object) -> DSGEConfig:
     """Create a shallow config copy with root-level overrides."""
 
     return replace(config, **kwargs)
+
+
+def config_to_dict(config: DSGEConfig) -> dict[str, object]:
+    """Convert config dataclasses into a JSON-serializable dictionary."""
+
+    return asdict(config)
+
+
+def apply_overrides(config: DSGEConfig, overrides: dict[str, object]) -> DSGEConfig:
+    """Recursively apply dictionary overrides to nested dataclasses."""
+
+    def _apply(target: Any, values: dict[str, object]) -> Any:
+        if not is_dataclass(target):
+            return target
+        updates: dict[str, object] = {}
+        valid_fields = {field.name: field for field in fields(target)}
+        for key, value in values.items():
+            if key not in valid_fields:
+                continue
+            current = getattr(target, key)
+            if isinstance(value, dict) and is_dataclass(current):
+                updates[key] = _apply(current, value)
+            else:
+                updates[key] = value
+        return replace(target, **updates)
+
+    return _apply(config, overrides)
 
 
 def resolve_backend_policy(

@@ -1,0 +1,5 @@
+beautifulsoup4>=4.12
+pyyaml>=6.0
+requests>=2.31
+selenium>=4.28
+tqdm>=4.66

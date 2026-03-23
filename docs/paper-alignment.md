@@ -1,14 +1,39 @@
 # Paper-to-Code Alignment
 
-| Paper Section | Topic | Planned Modules |
-|---|---|---|
-| Introduction / Related Work | Scope and positioning | `docs/`, `evaluation/` planning docs |
-| Methods: Dynamic graph representation | Graph state and typed structure | `dsge/core/graph_state.py`, `dsge/core/node_types.py`, `dsge/core/edge_types.py`, `dsge/graph/*` |
-| Methods: Relevance diffusion | Relevance propagation | `dsge/diffusion/relevance.py`, `dsge/diffusion/propagation.py`, `dsge/diffusion/convergence.py` |
-| Methods: Frontier detection | Exploration boundaries | `dsge/frontier/detection.py`, `dsge/frontier/scoring.py`, `dsge/frontier/selection.py` |
-| Methods: Graph expansion | Neighborhood growth | `dsge/expansion/chunk_expansion.py`, `dsge/expansion/neighborhood.py`, `dsge/expansion/budgeting.py` |
-| Methods: Synthesis node generation | Hierarchical abstraction | `dsge/synthesis/clustering.py`, `dsge/synthesis/summarizer.py`, `dsge/synthesis/synthesis_nodes.py` |
-| Methods: Merge and coarsening | Graph compression | `dsge/coarsening/merge.py`, `dsge/coarsening/compression.py`, `dsge/coarsening/policies.py` |
-| Methods: End-to-end DSGE loop | Stage orchestration | `dsge/core/controller.py`, `dsge/core/iteration.py`, `dsge/cli/run_experiment.py` |
-| Experimental Methodology | Hypotheses, baselines, ablations, metrics | `dsge/evaluation/*`, `dsge/metrics/*`, `docs/experiments.md`, `docs/metrics.md` |
-| Appendix notes | Diffusion/frontier/merge details | `dsge/diffusion/*`, `dsge/frontier/*`, `dsge/coarsening/*` |
+The paper draft remains the conceptual SSOT. This document maps the current repository to the paper’s methodological structure without claiming full mathematical fidelity.
+
+## Core Method
+
+| Paper Topic | Current Modules |
+|---|---|
+| Dynamic graph representation | `dsge/core/graph_state.py`, `dsge/core/node_types.py`, `dsge/core/edge_types.py` |
+| Retrieval and graph construction | `dsge/retrieval/*`, `dsge/graph/*` |
+| Relevance diffusion | `dsge/diffusion/*` |
+| Frontier detection and expansion | `dsge/frontier/*`, `dsge/expansion/*` |
+| Synthesis and coarsening | `dsge/synthesis/*`, `dsge/coarsening/*` |
+| Iterative controller | `dsge/core/controller.py`, `dsge/core/iteration.py` |
+
+## Observability and Semantic Cartography
+
+| Paper Topic | Current Modules |
+|---|---|
+| Replayable graph state | `dsge/viz/replay.py`, `dsge/viz/snapshots.py` |
+| Stable semantic projection | `dsge/viz/projection.py`, `dsge/viz/semantic_space.py` |
+| Operational graph and timeline views | `dsge/viz/graph_view.py`, `dsge/viz/timeline.py`, `dsge/viz/dashboard.py` |
+
+## Experimental Evaluation
+
+| Paper Topic | Current Modules |
+|---|---|
+| Hypotheses H1-H6 | `dsge/evaluation/hypotheses.py` |
+| Baseline ladder | `dsge/evaluation/baselines.py`, `experiments/configs/baselines/` |
+| Ablations | `dsge/evaluation/ablations.py`, `experiments/configs/ablations/` |
+| Protocols and experiment metadata | `dsge/evaluation/protocols.py`, `experiments/fixtures/mini-benchmark.json` |
+| Metrics and reporting | `dsge/metrics/*`, `dsge/evaluation/reporting.py` |
+
+## Known Gaps Relative to the Paper
+
+- several metrics remain paper-aligned proxies rather than full benchmark-grade measurements
+- the baseline ladder is functional but still evaluated on small local fixtures
+- synthesis and merge quality remain heuristic
+- this phase adds experiment machinery, not publication-polished results

@@ -23,9 +23,10 @@ def test_graph_builder_creates_nodes_and_edges() -> None:
     ]
     state = GraphState()
     builder = GraphBuilder(
-        GraphConfig(similarity_threshold=0.0, max_neighbors_per_node=2),
+        GraphConfig(semantic_similarity_threshold=0.0, max_semantic_neighbors_per_node=2),
         SimilarityComputer(LocalEmbeddingProvider(dimension=16)),
     )
-    builder.from_hits(state, hits)
-    assert len(state.nodes) == 2
+    added = builder.from_hits(state, hits, query="semantic graph", iteration=0)
+    assert len(added) == 2
+    assert len(state.nodes) >= 3
     assert len(state.edges) >= 1

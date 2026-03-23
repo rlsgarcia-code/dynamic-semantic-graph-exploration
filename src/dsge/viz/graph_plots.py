@@ -1,17 +1,15 @@
-"""Graph visualization placeholders for structural diagnostics.
+"""Compatibility wrapper for graph replay views."""
 
-Paper/reference mapping: Results structure and diagnostic visualization.
-TODO: implement according to paper methods before production hardening.
-"""
+from __future__ import annotations
+
+from pathlib import Path
+
+from dsge.viz.dashboard import ReplayDashboard
 
 
 class GraphPlotter:
-    """Placeholder component for this DSGE stage."""
+    """Export graph replay artifacts for an existing run directory."""
 
-    def run(self) -> None:
-        """Execute placeholder workflow.
-
-        TODO: add algorithm logic following paper sections.
-        """
-        # TODO: implement this module using paper SSOT section mapping.
-        return None
+    def export(self, run_dir: str | Path, output_dir: str | Path | None = None) -> Path:
+        dashboard = ReplayDashboard.from_run_dir(run_dir)
+        return dashboard.export(output_dir=output_dir)

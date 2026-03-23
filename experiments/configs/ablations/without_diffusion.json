@@ -1,0 +1,6 @@
+{
+  "variant": {
+    "name": "ablation_without_diffusion",
+    "enable_diffusion": false
+  }
+}

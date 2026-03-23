@@ -1,0 +1,9 @@
+{
+  "variant": {
+    "name": "baseline_5_full_dsge",
+    "enable_diffusion": true,
+    "enable_frontier_prioritization": true,
+    "enable_synthesis": true,
+    "enable_coarsening": true
+  }
+}

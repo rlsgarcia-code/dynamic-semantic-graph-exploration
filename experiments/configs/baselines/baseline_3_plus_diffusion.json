@@ -1,0 +1,9 @@
+{
+  "variant": {
+    "name": "baseline_3_plus_diffusion",
+    "enable_diffusion": true,
+    "enable_frontier_prioritization": true,
+    "enable_synthesis": false,
+    "enable_coarsening": false
+  }
+}

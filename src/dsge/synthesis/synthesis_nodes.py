@@ -22,7 +22,15 @@ class SynthesisNodeBuilder:
         if not summary.strip():
             return
         state.add_node(
-            GraphNode(node_id=synthesis_id, node_type=NodeType.SYNTHESIS, text=summary, relevance=0.0)
+            GraphNode(
+                node_id=synthesis_id,
+                node_type=NodeType.SYNTHESIS,
+                text=summary,
+                relevance=max((state.nodes[evidence_id].relevance for evidence_id in evidence_ids if evidence_id in state.nodes), default=0.0),
+                seed_relevance=0.0,
+                created_iteration=state.iteration_id,
+                metadata={"evidence_ids": list(evidence_ids)},
+            )
         )
         for evidence_id in evidence_ids:
             if evidence_id not in state.nodes:
@@ -31,7 +39,9 @@ class SynthesisNodeBuilder:
                 GraphEdge(
                     source_id=evidence_id,
                     target_id=synthesis_id,
-                    edge_type=EdgeType.HIERARCHICAL,
+                    edge_type=EdgeType.DERIVATION,
                     weight=1.0,
+                    created_iteration=state.iteration_id,
+                    metadata={"relation": "synthesized_from"},
                 )
             )

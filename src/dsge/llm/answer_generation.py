@@ -25,4 +25,8 @@ class AnswerGenerator:
         if not context:
             return "Sem contexto suficiente no grafo para responder."
         prompt = self.prompts.answer_prompt(query=query, context=context)
-        return self.llm.complete(prompt, system_prompt="Use apenas o contexto fornecido.")
+        response = self.llm.complete(prompt, system_prompt="Use apenas o contexto fornecido.")
+        if response.startswith("[degraded-llm]"):
+            bullets = [f"- {text}" for text in context[:top_k]]
+            return "Resposta degradada baseada em evidencias:\n" + "\n".join(bullets)
+        return response

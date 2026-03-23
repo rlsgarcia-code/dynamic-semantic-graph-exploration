@@ -5,23 +5,26 @@ This document summarizes the DSGE loop from the paper draft SSOT.
 ## Iterative Loop
 
 1. **Retrieval**
-   - Obtain initial candidate chunks relevant to the query/task.
+   - Chunk a local document collection.
+   - Run hybrid retrieval over chunk records to seed the graph.
 2. **Graph Construction**
-   - Build or update dynamic graph structure with typed nodes/edges.
+   - Add query, chunk, and synthesis-capable node structures.
+   - Add semantic, structural, and provenance/derivation edges.
 3. **Relevance Diffusion**
-   - Propagate relevance signals through graph neighborhoods.
+   - Propagate node energy with a restart-style update seeded by query retrieval scores.
 4. **Frontier Detection**
-   - Identify high-utility boundaries for further exploration.
+   - Identify relevant chunk nodes that still have expansion utility.
 5. **Expansion**
-   - Expand selected neighborhoods/chunks under a budget policy.
+   - Retrieve unseen chunks using frontier text plus the original query under an explicit budget.
 6. **Synthesis Nodes**
-   - Create abstract nodes from clustered local evidence.
+   - Group local neighborhoods and summarize them into synthesis nodes.
 7. **Merge/Coarsening**
-   - Compress graph to reduce redundancy and control growth.
+   - Merge near-duplicate chunk nodes and compress the graph while preserving a minimum chunk floor.
 8. **Iteration Control**
-   - Evaluate stopping criteria and repeat until termination.
+   - Save iteration records and graph snapshots, then stop on controller criteria.
 
 ## Notes
 
 - Implementation details belong in `src/dsge/*` modules.
 - Every implementation step should reference the corresponding paper section.
+- The current prototype favors inspectable heuristics over maximal mathematical fidelity where the paper is still underspecified for a first robust prototype.
